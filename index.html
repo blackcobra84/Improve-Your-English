@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced English Workout - Interactive Learning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Particles Background -->
+    <div class="particles-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo" id="logoHome">
+                    <span class="logo__icon">🎯</span>
+                    <h1 class="logo__text">English Workout</h1>
+                </div>
+                <nav class="nav">
+                    <button class="nav__item" data-section="vocab">📚 Vocab</button>
+                    <button class="nav__item" data-section="grammar">✏️ Grammar</button>
+                    <button class="nav__item" data-section="speaking">🎤 Speaking</button>
+                    <button class="nav__item" data-section="reading">📖 Reading</button>
+                    <button class="nav__item" data-section="games">🎮 Games</button>
+                    <button class="theme-toggle" id="themeToggle">🌙</button>
+                </nav>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="heroSection">
+        <div class="hero__content">
+            <h1 class="hero__title">Master English Through Interactive Practice</h1>
+            <p class="hero__subtitle">Build fluency, confidence, and skills with engaging daily exercises</p>
+            <div class="hero__stats">
+                <div class="stat">
+                    <span class="stat__number" data-target="1000">0</span>
+                    <span class="stat__label">Words Learned</span>
+                </div>
+                <div class="stat">
+                    <span class="stat__number" data-target="95">0</span>
+                    <span class="stat__label">Success Rate</span>
+                </div>
+                <div class="stat">
+                    <span class="stat__number">24/7</span>
+                    <span class="stat__label">Practice Time</span>
+                </div>
+            </div>
+            <div class="hero__actions">
+                <button class="btn btn--primary" data-section="vocab">🚀 Start Learning</button>
+                <button class="btn btn--outline" id="viewProgress">📊 View Progress</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Tracker -->
+    <section class="progress-section" id="progressSection">
+        <div class="container">
+            <div class="progress-card">
+                <h2 class="progress-card__title">Your Progress Today</h2>
+                <div class="progress-grid">
+                    <div class="progress-item">
+                        <div class="progress-item__header">
+                            <span class="progress-item__icon">📚</span>
+                            <span class="progress-item__label">Vocabulary</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="vocabProgress" data-progress="0"></div>
+                        </div>
+                        <span class="progress-text" id="vocabText">0/4 completed</span>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-item__header">
+                            <span class="progress-item__icon">✏️</span>
+                            <span class="progress-item__label">Grammar</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="grammarProgress" data-progress="0"></div>
+                        </div>
+                        <span class="progress-text" id="grammarText">0/4 completed</span>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-item__header">
+                            <span class="progress-item__icon">🎤</span>
+                            <span class="progress-item__label">Speaking</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="speakingProgress" data-progress="0"></div>
+                        </div>
+                        <span class="progress-text" id="speakingText">0/4 completed</span>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-item__header">
+                            <span class="progress-item__icon">📖</span>
+                            <span class="progress-item__label">Reading</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="readingProgress" data-progress="0"></div>
+                        </div>
+                        <span class="progress-text" id="readingText">0/4 completed</span>
+                    </div>
+                </div>
+                <div class="achievements">
+                    <h3 class="achievements__title">Recent Achievements</h3>
+                    <div class="achievement-badges" id="achievementBadges">
+                        <div class="badge locked" data-achievement="first-words">📚 First Words</div>
+                        <div class="badge locked" data-achievement="grammar-master">✏️ Grammar Master</div>
+                        <div class="badge locked" data-achievement="speaking-star">🎤 Speaking Star</div>
+                        <div class="badge locked" data-achievement="reading-champ">📖 Reading Champ</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main">
+        <div class="container">
+            <!-- Vocabulary Section -->
+            <section class="section vocab-section hidden" id="vocab-section">
+                <div class="section__header">
+                    <div class="section__icon">📚</div>
+                    <div>
+                        <h2 class="section__title">Vocabulary Workout</h2>
+                        <p class="section__description">Master new words with interactive exercises</p>
+                    </div>
+                </div>
+                
+                <div class="vocab-card">
+                    <div class="word-display">
+                        <div class="word-main">
+                            <h3 class="word-text" id="currentWord">Versatile</h3>
+                            <button class="pronounce-btn" id="pronounceBtn" title="Pronounce word">🔊</button>
+                        </div>
+                        <div class="word-phonetic" id="wordPhonetic">/ˈvɜːrsətaɪl/</div>
+                        <div class="word-meaning" id="wordMeaning">Able to adapt or be adapted to many different functions or activities.</div>
+                        <div class="word-example" id="wordExample">"A smartphone is a very versatile device."</div>
+                    </div>
+                    
+                    <div class="vocab-exercises">
+                        <div class="exercise-tabs">
+                            <button class="tab-btn active" data-tab="sentence">Write Sentence</button>
+                            <button class="tab-btn" data-tab="quiz">Multiple Choice</button>
+                            <button class="tab-btn" data-tab="match">Word Match</button>
+                        </div>
+                        
+                        <div class="tab-content active" id="sentence-tab">
+                            <label class="form-label">Use the word in your own sentence:</label>
+                            <textarea class="form-control vocab-textarea" id="sentenceInput" placeholder="Write your sentence here..." rows="3"></textarea>
+                            <div class="exercise-actions">
+                                <button class="btn btn--primary" id="checkSentence">Check Sentence</button>
+                                <button class="btn btn--secondary" id="getHint">💡 Get Hint</button>
+                                <button class="btn btn--outline" id="aiHelp">🤖 AI Help</button>
+                            </div>
+                            <div class="feedback-area hidden" id="sentenceFeedback"></div>
+                        </div>
+                        
+                        <div class="tab-content hidden" id="quiz-tab">
+                            <div class="quiz-question">
+                                <p id="quizQuestion">What does "versatile" mean?</p>
+                                <div class="quiz-options" id="quizOptions">
+                                    <button class="quiz-option" data-correct="true">Able to adapt to many functions</button>
+                                    <button class="quiz-option" data-correct="false">Very expensive and luxury</button>
+                                    <button class="quiz-option" data-correct="false">Difficult to understand</button>
+                                    <button class="quiz-option" data-correct="false">Made of multiple colors</button>
+                                </div>
+                            </div>
+                            <div class="feedback-area hidden" id="quizFeedback"></div>
+                        </div>
+                        
+                        <div class="tab-content hidden" id="match-tab">
+                            <div class="word-match-game">
+                                <p>Match the words with their meanings:</p>
+                                <div class="match-container">
+                                    <div class="match-words" id="matchWords">
+                                        <div class="match-item" data-word="versatile">Versatile</div>
+                                        <div class="match-item" data-word="resilient">Resilient</div>
+                                        <div class="match-item" data-word="elaborate">Elaborate</div>
+                                    </div>
+                                    <div class="match-meanings" id="matchMeanings">
+                                        <div class="match-item" data-meaning="versatile">Adaptable to many uses</div>
+                                        <div class="match-item" data-meaning="resilient">Able to recover quickly</div>
+                                        <div class="match-item" data-meaning="elaborate">Complex and detailed</div>
+                                    </div>
+                                </div>
+                                <div class="match-score">Score: <span id="matchScore">0</span>/3</div>
+                            </div>
+                            <div class="feedback-area hidden" id="matchFeedback"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="vocab-actions">
+                        <button class="btn btn--outline" id="newWord">🎲 New Word</button>
+                        <button class="btn btn--primary" id="addToCollection">📝 Add to Collection</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grammar Section -->
+            <section class="section grammar-section hidden" id="grammar-section">
+                <div class="section__header">
+                    <div class="section__icon">✏️</div>
+                    <div>
+                        <h2 class="section__title">Grammar Challenge</h2>
+                        <p class="section__description">Master English grammar through interactive exercises</p>
+                    </div>
+                </div>
+                
+                <div class="grammar-card">
+                    <div class="grammar-exercise">
+                        <div class="exercise-type" id="exerciseType">Sentence Building</div>
+                        <div class="exercise-instruction" id="exerciseInstruction">Drag and drop the words to form a correct sentence:</div>
+                        
+                        <div class="sentence-builder">
+                            <div class="word-bank" id="wordBank">
+                                <!-- Words will be populated by JavaScript -->
+                            </div>
+                            
+                            <div class="sentence-drop-zone" id="sentenceDropZone">
+                                <div class="drop-placeholder">Drop words here to build your sentence</div>
+                            </div>
+                        </div>
+                        
+                        <div class="grammar-actions">
+                            <button class="btn btn--primary" id="checkGrammar">Check Answer</button>
+                            <button class="btn btn--secondary" id="resetGrammar">Reset</button>
+                            <button class="btn btn--outline" id="nextGrammar">Next Exercise</button>
+                        </div>
+                        
+                        <div class="feedback-area hidden" id="grammarFeedback"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Speaking Section -->
+            <section class="section speaking-section hidden" id="speaking-section">
+                <div class="section__header">
+                    <div class="section__icon">🎤</div>
+                    <div>
+                        <h2 class="section__title">Speaking Challenge</h2>
+                        <p class="section__description">Practice your speaking skills with timed challenges</p>
+                    </div>
+                </div>
+                
+                <div class="speaking-card">
+                    <div class="difficulty-selector">
+                        <button class="difficulty-btn active" data-level="beginner" data-time="60">Beginner (60s)</button>
+                        <button class="difficulty-btn" data-level="intermediate" data-time="90">Intermediate (90s)</button>
+                        <button class="difficulty-btn" data-level="advanced" data-time="120">Advanced (120s)</button>
+                    </div>
+                    
+                    <div class="speaking-prompt">
+                        <div class="prompt-topic" id="speakingTopic">Describe your favorite hobby and why you enjoy it</div>
+                        <div class="prompt-tips" id="speakingTips">💡 Include: what it is, how you started, and why it's meaningful to you.</div>
+                    </div>
+                    
+                    <div class="speaking-timer">
+                        <div class="timer-display" id="timerDisplay">1:00</div>
+                        <div class="timer-progress">
+                            <div class="timer-fill" id="timerFill"></div>
+                        </div>
+                        <button class="timer-btn" id="startTimer">🎤 Start Speaking</button>
+                    </div>
+                    
+                    <div class="speaking-features">
+                        <div class="feature">
+                            <h4>🎯 Focus Points</h4>
+                            <ul id="focusPoints">
+                                <li>Speak clearly and at a natural pace</li>
+                                <li>Use descriptive vocabulary</li>
+                                <li>Include personal experiences</li>
+                                <li>Organize your thoughts logically</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature">
+                            <h4>🔥 Tongue Twisters</h4>
+                            <div class="tongue-twister" id="tongueTwister">"She sells seashells by the seashore"</div>
+                            <button class="btn btn--sm" id="newTongue">New Twister</button>
+                        </div>
+                    </div>
+                    
+                    <div class="speaking-actions">
+                        <button class="btn btn--primary" id="newTopic">🎲 New Topic</button>
+                        <button class="btn btn--secondary" id="recordTips">📝 Recording Tips</button>
+                        <button class="btn btn--outline" id="practicePhases">🗣️ Practice Phrases</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reading Section -->
+            <section class="section reading-section hidden" id="reading-section">
+                <div class="section__header">
+                    <div class="section__icon">📖</div>
+                    <div>
+                        <h2 class="section__title">Reading Comprehension</h2>
+                        <p class="section__description">Improve your reading skills with engaging passages</p>
+                    </div>
+                </div>
+                
+                <div class="reading-card">
+                    <div class="reading-controls">
+                        <div class="reading-level">
+                            <label>Reading Level:</label>
+                            <select id="readingLevel" class="form-control">
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate" selected>Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                        <div class="reading-timer">
+                            <span>⏱️ Reading Time: <span id="readingTimer">0:00</span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="reading-passage">
+                        <h3 id="passageTitle">The Benefits of Learning Languages</h3>
+                        <div class="passage-text" id="passageText">
+                            Learning multiple languages offers incredible benefits for both personal and professional development. Research shows that bilingual and multilingual individuals often have enhanced cognitive abilities, including better problem-solving skills, improved memory, and greater mental flexibility. In today's globalized world, speaking multiple languages opens doors to new career opportunities and allows for deeper cultural understanding. Many employers value multilingual employees because they can communicate with diverse clients and understand different market perspectives.
+                        </div>
+                        <div class="reading-stats">
+                            <span>📊 Words: <span id="wordCount">67</span></span>
+                            <span>⏱️ Est. Time: <span id="estTime">2 min</span></span>
+                            <span>📈 Level: <span id="textLevel">Intermediate</span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="comprehension-questions">
+                        <h4>Comprehension Questions</h4>
+                        
+                        <div class="question">
+                            <p><strong>1.</strong> <span id="question1Text">According to the passage, what are two cognitive benefits of learning languages?</span></p>
+                            <div class="answer-options" id="question1Options">
+                                <label class="radio-label">
+                                    <input type="radio" name="q1" value="a">
+                                    <span>Better problem-solving and improved memory</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="q1" value="b">
+                                    <span>Faster reading and better writing</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="q1" value="c">
+                                    <span>Enhanced listening and speaking skills</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>2.</strong> <span id="question2Text">Why do employers value multilingual employees?</span></p>
+                            <textarea class="form-control" placeholder="Write your answer here..." id="openAnswer" rows="3"></textarea>
+                        </div>
+                        
+                        <div class="reading-actions">
+                            <button class="btn btn--primary" id="checkReading">Check Answers</button>
+                            <button class="btn btn--secondary" id="newPassage">📄 New Passage</button>
+                            <button class="btn btn--outline" id="highlightMode">🖍️ Highlight Mode</button>
+                        </div>
+                        
+                        <div class="feedback-area hidden" id="readingFeedback"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Games Section -->
+            <section class="section game-section hidden" id="games-section">
+                <div class="section__header">
+                    <div class="section__icon">🎮</div>
+                    <div>
+                        <h2 class="section__title">Language Games</h2>
+                        <p class="section__description">Fun interactive games to boost your English skills</p>
+                    </div>
+                </div>
+                
+                <div class="games-grid">
+                    <!-- Word Web Builder -->
+                    <div class="game-card">
+                        <h3>🕸️ Word Web Builder</h3>
+                        <p>Create connections between related words</p>
+                        <div class="word-web" id="wordWeb">
+                            <div class="central-word" id="centralWord">Travel</div>
+                            <div class="web-connections" id="webConnections"></div>
+                        </div>
+                        <input type="text" class="form-control word-input" id="wordInput" placeholder="Add a related word...">
+                        <button class="btn btn--primary" id="addWord">Add Word</button>
+                        <div class="web-score">Connected Words: <span id="webScore">0</span></div>
+                    </div>
+                    
+                    <!-- Word Target Game -->
+                    <div class="game-card">
+                        <h3>🎯 Word Target</h3>
+                        <p>Find words that match the category</p>
+                        <div class="target-game">
+                            <div class="target-category" id="targetCategory">Animals that fly</div>
+                            <div class="target-grid" id="targetGrid">
+                                <div class="target-word" data-correct="true">Eagle</div>
+                                <div class="target-word" data-correct="false">Car</div>
+                                <div class="target-word" data-correct="true">Butterfly</div>
+                                <div class="target-word" data-correct="false">Table</div>
+                                <div class="target-word" data-correct="true">Owl</div>
+                                <div class="target-word" data-correct="false">Book</div>
+                            </div>
+                            <div class="target-score">Score: <span id="targetScore">0</span>/3</div>
+                        </div>
+                        <button class="btn btn--secondary" id="newTargetGame">🔄 New Game</button>
+                    </div>
+                    
+                    <!-- Idiom Matching Game -->
+                    <div class="game-card">
+                        <h3>🎭 Idiom Explorer</h3>
+                        <p>Match idioms with their meanings</p>
+                        <div class="idiom-game">
+                            <div class="idiom-display" id="currentIdiom">
+                                <div class="idiom-text">"Break a leg"</div>
+                                <div class="idiom-meaning">Good luck</div>
+                            </div>
+                            <div class="idiom-match-grid" id="idiomMatchGrid">
+                                <div class="idiom-card-game" data-idiom="break-leg">🎭 Break a leg</div>
+                                <div class="idiom-card-game" data-meaning="break-leg">Good luck</div>
+                                <div class="idiom-card-game" data-idiom="hit-books">📚 Hit the books</div>
+                                <div class="idiom-card-game" data-meaning="hit-books">Study hard</div>
+                            </div>
+                            <div class="idiom-score">Score: <span id="idiomScore">0</span></div>
+                        </div>
+                        <button class="btn btn--primary" id="newIdiom">🎲 New Idiom</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal for Tips and Help -->
+    <div class="modal hidden" id="helpModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Helpful Tips</h3>
+                <button class="modal-close" id="closeModal" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <p>Tips will appear here...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>🌟 Practice consistently, and you will achieve fluency. Keep going! 🌟</p>
+            <div class="footer-links">
+                <a href="#" target="_blank">Privacy Policy</a>
+                <a href="#" target="_blank">Terms of Service</a>
+                <a href="#" target="_blank">Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
